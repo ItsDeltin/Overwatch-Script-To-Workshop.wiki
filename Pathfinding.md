@@ -11,6 +11,23 @@ Some features include:
 
 If you don't have OSTW already, see [getting started.](https://github.com/ItsDeltin/Overwatch-Script-To-Workshop/wiki/Getting-Started)
 
+## Table of contents
+- [Creating Pathmaps](#Creating-Pathmaps)
+  - [The editor](#The-editor)
+  - [Adding attributes](#Adding-attributes)
+  - [Compiling](#compiling)
+  - [Editing pathmap files](#editing-pathmap-files)
+- [Using Pathmaps](#Using-Pathmaps)
+  - [★ Common functionality](#Common-functionality)
+  - [★ Attributes](#Attributes)
+  - [★ Bakemaps](#Bakemaps) (new!)
+  - [Resolving paths](#Resolving-paths)
+  - [Server load VS algorithm speed](#Server-load-VS-algorithm-speed)
+  - [Hooks](#Hooks)
+  - [Dynamically changing pathmaps](#Dynamically-changing-pathmaps)
+  - [Smoothing paths](#Smoothing-paths) (new!)
+- [Examples](#Examples)
+
 ## Creating Pathmaps
 
 The first step to pathfinding is to create a pathmap.
@@ -224,6 +241,37 @@ if (Pathmap.CurrentSegmentAttribute(eventPlayer).Contains(2) == false)
 }
 ```
 
+## Bakemaps
+
+Bakemaps is **very** fast pathfinding system. You can pathfind 12 players across the entire map and the shortest path will be found in a single tick (without waits!) and without crashing the server.
+
+To create a bakemap:
+
+```cs
+// Live bakemap (slower to bake, pathmap and attributes can be set at runtime)
+Bakemap bake = map.Bake(attributes:[0,1], printProgress: p => {
+    // Show baking progress as a HUD text
+    CreateHudText(AllPlayers(), <'Baking: <0>%', Min(100, p * 100)>, Location: Location.Top, SortOrder: 2);
+});
+
+// Compressed bakemap (*much* faster to bake, pathmap and attributes must be known at compilation)
+Number i = 0;
+Bakemap bake = map.BakeCompressed(attributes:[0,1], printProgress: p => {
+    // Show baking progress as a HUD text
+    CreateHudText(AllPlayers(), <'Baking: <0>%', Min(100, p * 100)>, Location: Location.Top, SortOrder: 2);
+}, onLoopStart: () => { // Override onLoopStart so baking is x5 faster
+    i++;
+    if (!(i % 5))
+        MinWait();
+});
+```
+
+Then pathfind with the bakemap:
+
+```cs
+bake.Pathfind(players, destination);
+```
+
 ## Resolving paths
 
 Paths can be precalculated and reused using the `Pathmap.Resolve()` function. After a destination is resolved, pathfinding will instantly know the path to take from anywhere on the map with almost no affect on the server load.
@@ -294,6 +342,30 @@ Pathmap.ApplicableNodeDeterminer = (Vector[] nodes, Vector position) => {
 You can change pathmaps at runtime using functions like `AddNode`, `AddSegment`, `AddAttribute`, etc.
 
 In the [jump pad example](#Jump-pads), jump pads predict the landing location and connect segments as needed. I recommend checking out the source code for more information on dynamically changing pathmaps.
+
+## Smoothing Paths
+
+Using these Pathmap functions can be used to smooth out the path of pathfinding players and make it look more natural. Try adding this to your script:
+
+```cs
+rule: 'Pathfinder: skip if visible'
+Event.OngoingPlayer
+if (Pathmap.IsPathfinding(EventPlayer())) // Make sure the player is pathfinding.
+if (Pathmap.CurrentNode(EventPlayer()) != -1) // This ensures that we do not skip when the player is walking towards their destination.
+if (Pathmap.CurrentPosition(EventPlayer()).Y - Pathmap.NextPosition(EventPlayer()).Y~Abs() < 1) // Height of position and skipped node must be < 1 meters.
+if (IsInLineOfSight( // Make sure the player's position and the next node is in LOS.
+    StartPos: PositionOf() + Up() * .25,
+    EndPos: Pathmap.NextPosition(EventPlayer()) + Up() * .25
+))
+{
+    Wait(0.1); // A small wait so the player has a chance to walk past the corner (so they do not bump)
+    Pathmap.SkipNode(EventPlayer());
+    Wait(0.1);
+    LoopIfConditionIsTrue();
+}
+```
+
+The reason why this isn't implemented natively is because there may be some cases with pathmaps where this will skip nodes unintentionally, but it will be fine in most cases.
 
 ## Examples
 
