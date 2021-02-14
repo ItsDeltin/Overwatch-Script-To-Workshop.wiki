@@ -345,7 +345,7 @@ In the [jump pad example](#Jump-pads), jump pads predict the landing location an
 
 ## Smoothing Paths
 
-Using these Pathmap functions can be used to smooth out the path of pathfinding players and make it look more natural. Try adding this to your script:
+These Pathmap functions can be used to smooth out the path of pathfinding players and make it look more natural. Try adding this to your script:
 
 ```cs
 rule: 'Pathfinder: skip if visible'
