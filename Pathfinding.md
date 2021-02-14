@@ -243,7 +243,7 @@ if (Pathmap.CurrentSegmentAttribute(eventPlayer).Contains(2) == false)
 
 ## Bakemaps
 
-Bakemaps is **very** fast pathfinding system. You can pathfind 12 players across the entire map and the shortest path will be found in a single tick (without waits!) and without crashing the server.
+Bakemaps is a **very** fast pathfinding system. You can pathfind 12 players across the entire map and the shortest path will be found in a single tick (without waits!) and without crashing the server.
 
 To create a bakemap:
 
