@@ -256,7 +256,7 @@ Bakemap bake = map.Bake(attributes:[0,1], printProgress: p => {
 
 // Compressed bakemap (*much* faster to bake, pathmap and attributes must be known at compilation)
 Number i = 0;
-Bakemap bake = map.BakeCompressed(attributes:[0,1], printProgress: p => {
+Bakemap bake = map.BakeCompressed('original.pathmap', attributes:[0,1], printProgress: p => {
     // Show baking progress as a HUD text
     CreateHudText(AllPlayers(), <'Baking: <0>%', Min(100, p * 100)>, Location: Location.Top, SortOrder: 2);
 }, onLoopStart: () => { // Override onLoopStart so baking is x5 faster
