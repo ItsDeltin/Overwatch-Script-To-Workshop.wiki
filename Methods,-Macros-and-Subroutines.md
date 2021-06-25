@@ -1,10 +1,8 @@
-(Oh my!)
-
 Methods and macros can be defined at the rule level or inside classes.
 
 Both methods and macros can take parameters and return a value. Methods can have a block, macros cannot. Macros do not generate any workshop actions, so unlike methods they can be used in conditions.
 
-See [defining parameters](https://github.com/ItsDeltin/Overwatch-Script-To-Workshop/wiki/Variables#parameters) for more information about defining parameters.
+See [defining parameters](https://github.com/ItsDeltin/Overwatch-Script-To-Workshop/wiki/Variables#parameters).
 
 ## Methods
 
