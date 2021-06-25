@@ -13,14 +13,6 @@ rule: "My rule"
 
 You can import [custom game settings](Lobby-Settings) the same way, simply by writing `import "customGameSettings.json"`.
 
-Modules can be imported by preceeding the filename with `!`.
-
-### Modules
-
-- Debug Camera.del
-  - Voice line down to toggle start camera.  
-  Voice line left to teleport to the camera's position. 
-
 ## Ternary Conditionals
 
 Ternary conditionals are defined with a condition, a consequent, and an alternative. If the condition evaluated to true, the consequent will be chosen. Otherwise, the alternative is chosen.
@@ -76,8 +68,3 @@ switch (currentMode)
         break;
 }
 ```
-## Strings
-
-Custom strings are declared like `"My String"`, and localized strings are declared like `@"hello"`.
-
-Formatting strings are declared as `<"My String: <0> <1>", expr0, expr1>` and `<@"Hello: <0> <1>", expr0, expr1>`. While the workshop only supports 3 formats (`{0}`, `{1}`, and `{2}`) OSTW does not have a limit.
