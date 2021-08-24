@@ -82,9 +82,9 @@ Unparalleled structs are created by preceeding the struct's type name with the *
 
 See the next section for more information on the differences in how they compile. As a rule of thumb, only use unparalleled structs when one or more of these conditions apply to your situation:
 
-- Running out of variable space: Unparalled structs use less variables compared to parallel structs.
-- Read-only struct array: Modifying unparallel struct arrays is expensive. Try to avoid it.
-- Sorting/Filtering struct array: Unparalleled is cheaper to sort/filter than parallel struct arrays.
+- **Running out of variable space**: Unparalled structs use less variables compared to parallel structs.
+- **Read-only struct array**: Modifying unparallel struct arrays is expensive. Try to avoid it.
+- **Sorting/Filtering struct array**: Unparalleled is cheaper to sort/filter than parallel struct arrays.
 
 # How structs compile to the workshop
 
