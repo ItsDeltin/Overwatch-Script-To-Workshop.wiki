@@ -92,6 +92,8 @@ You can use this section to make an educated decision on which kind of struct is
 
 There are 2 types of structs: 'paralleled' and 'unparalleled'. Paralleled structs assigns a workshop variable for each value in the struct. Unparalleled stores each value in the struct into an array.
 
+In this section, the comments under a line of OSTW code formatted as `// >` represents how that line of OSTW will compile to the workshop.
+
 ```cs
 struct TestStruct
 {
