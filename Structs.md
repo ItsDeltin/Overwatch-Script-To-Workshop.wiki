@@ -105,7 +105,7 @@ TestStruct myStructVariable = { X: 3, Y: 4 };
 // > global.myStructVariable_Y = 4;
 
 // Unparalleled: Alternatively, this will generate a single workshop variable.
-*Test myStructVariable = { X: 3, Y: 4 };
+*TestStruct myStructVariable = { X: 3, Y: 4 };
 // > global.myStructVariable = [3, 4];
 ```
 
