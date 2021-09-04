@@ -36,5 +36,9 @@ struct Dictionary<K, V>
 
 Usage example:
 ```cs
+// Initiation
 Dictionary<String, Hero> stringHeroPairs = { Keys: ["Ana", "Ashe", "Bastion"], Values: [Hero.Ana, Hero.Ashe, Hero.Bastion] };
+
+// Adds a value
+Dictionary<String, Hero>.Add(stringHeroPairs, "Baptiste", Hero.Baptiste);
 ```
