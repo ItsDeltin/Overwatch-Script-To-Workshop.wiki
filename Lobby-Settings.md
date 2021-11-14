@@ -6,7 +6,7 @@ Create a file called `customGameSettings.json` to store the settings in. If you 
 
 ---
 
-To add the settings to the workshop output, just add `import customGameSettings.json;` to your script.
+To add the settings to the workshop output, just add `import "customGameSettings.json";` to your script.
 
 ## Example
 
