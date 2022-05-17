@@ -27,7 +27,7 @@ void A(String text) {} // 2
 String => void func = A; // 2 is chosen
 ```
 
-Function types can be encased in parentheses so there can have an array of functions.
+Function types can be encased in parentheses for an array of functions.
 
 ```ts
 (() => void)[] actionList;
