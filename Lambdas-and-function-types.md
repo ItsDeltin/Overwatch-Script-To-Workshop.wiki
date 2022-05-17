@@ -204,7 +204,7 @@ Number x = 5;
 
 () => void action = () => {
 	// x cannot be changed here.
-	// y will equal 5, even though it's value is changed before the lambda is executed.
+	// y will equal 5, even though x's value is changed before the lambda is executed.
 	Number y = x;
 };
 
