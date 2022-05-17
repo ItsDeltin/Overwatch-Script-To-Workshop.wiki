@@ -1,25 +1,36 @@
 # Lambdas and function types
 
 - [Function Types](#function-types)
-  - [Syntax](#syntax)
   - [Examples](#examples)
   - [Constant Function Types](#constant-function-types)
 - [Lambdas](#lambdas)
-  - [Syntax](#syntax-1)
+  - [Lambda parameters](#lambda-parameters)
+  - [Variable capturing](#variable-capturing)
   - [Examples](#examples-1)
 
 ## Function Types
 
-Methods and lambdas in OSTW can be stored inside variables and passed as parameters using function types.
-
-## Syntax
+Methods and lambdas in OSTW can be stored inside variables and passed as parameters using function types. Function types can be declared like so:
 
 ```ts
-parameter_type => return_type
 (parameter_list) => return_type
+```
 
-const parameter_type => return_type
-const (parameter_list) => return_type
+If your function type has only one parameter, the parentheses are optional.
+
+The types of the function parameters are defined on the left side of the =>, and the return type is defined on the right. To assign a function type in code to a method, declare the name of the method group. If there are multiple methods with the same name, the method chosen is matched with the parameters and return type of the function type.
+
+```ts
+void A() {} 		   // 1
+void A(String text) {} // 2
+
+String => void func = A; // 2 is chosen
+```
+
+Function types can be encased in parentheses so there can have an array of functions.
+
+```ts
+(() => void)[] actionList;
 ```
 
 ### Examples
@@ -145,17 +156,61 @@ CastLocation(location, constLocation => {
 });
 ```
 
+---
+
 ## Lambdas
 
-You can use lambdas to create anonymous functions.
-
-### Syntax
+You can use lambdas to create anonymous functions. You can use lambdas in any code that requires a function type. Lambda expressions can be created like so:
 
 ```cs
-(parameter_list) => { statements }
-(parameter_list) => expression
-parameter => { statements }
-parameter => expression
+(parameter_list) => expression or statement
+```
+
+### Lambda parameters
+
+The parameters of the lambda are defined inside the parentheses. If your lambda requires zero parameters, use empty parentheses.
+
+```ts
+WaitAsync(duration: 3, action: () =>
+{
+	SmallMessage(AllPlayers(), "3 seconds have passed!");
+});
+```
+
+If your lambda has only one parameter, parentheses are optional.
+
+```ts
+String => void message = text => BigMessage(AllPlayers(), text);
+```
+
+If your lambda has multiple parameters, seperate them with commas.
+
+```ts
+(Number, Number) => Number op = (x, y) => x % y;
+```
+
+In cases where the parameter types of the lambda cannot be inferred, you can provide their types. In this case, even if there is just one parameter you must use parentheses.
+
+```ts
+(String text) => BigMessage(AllPlayers(), text);
+```
+
+### Variable capturing
+
+If a variable is accessed inside a lambda, the value of the variable is saved. The values of these saved variables cannot be changed after the lambda expression declaration. This is because the lifetime of a variable ends immediately once it goes out of scope.
+
+```ts
+Number x = 5;
+
+() => void action = () => {
+	// x cannot be changed here.
+	// y will equal 5, even though it's value is changed before the lambda is executed.
+	Number y = x;
+};
+
+x = 6;
+
+action();
 ```
 
 ### Examples
@@ -165,7 +220,7 @@ String => void anonymousMethod = text => {
 	SmallMessage(AllPlayers(), text);
 };
 
-anonymousMethod("Hello everyone!");
+anonymousMethod('Hello everyone!');
 ```
 
 ```ts
