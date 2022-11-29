@@ -6,9 +6,9 @@ Classes and structs can contain variables and methods. They are defined at the r
 class DeathZone
 {
     public Vector Location;
-    public define Radius;
+    public Any Radius;
 
-    public DeathZone(ref Vector location, ref define radius)
+    public constructor(in Vector location, in Any radius)
     {
         Location = location;
         Radius = radius;
@@ -38,13 +38,13 @@ Type variables and functions that return a type are defined with the name of the
 globalvar DeathZone[] deathZones;
 
 // Halves the radius of a zone.
-void reduceZone(ref DeathZone zone)
+void reduceZone(in DeathZone zone)
 {
     zone.Radius /= 2;
 }
 
 // Gets the death zone that a player is inside of.
-DeathZone inRange(define player):
+DeathZone inRange(Player player):
     FilteredArray(
         AllPlayers(),
         DistanceBetween(<DeathZone>ArrayElement(), player) <= (<DeathZone>ArrayElement()).Radius
@@ -93,8 +93,8 @@ Variables defined in classes will be stored as `_objectVariable_x` in the worksh
 ```c#
 class MyClass
 {
-    define first; // _objectVariable_0
-    define second; // _objectVariable_1
+    Any first; // _objectVariable_0
+    Any second; // _objectVariable_1
 }
 ```
 
@@ -113,19 +113,19 @@ Classes can extend or modify the behavior of other classes by extending them. Ba
 class Powerup
 {
     // The duration of the powerup. Default is 10 seconds.
-    public define Duration = 10;
+    public Any Duration = 10;
 
     // The position of the powerup.
-    public define Position;
+    public Any Position;
 
     // The player that activated the powerup. This should be null until AddPowerupEvent runs.
-    public define ActivatedBy;
+    public Any ActivatedBy;
 
     // The effect of the powerup.
-    private define Effect;
+    private Any Effect;
 
     // Activated when a player touches the powerup.
-    public virtual void TouchedBy(define player) {}
+    public virtual void TouchedBy(Any player) {}
 
     // Runs when the powerup's duration is finished.
     public virtual void Finished() {}
@@ -139,7 +139,7 @@ class Powerup
 
     // Adds the powerup to the player's list of current powerups.
     // This allows Finished() to run when the duration runs out.
-    protected void AddPowerupEvent(ref define player)
+    protected void AddPowerupEvent(in Any player)
     {
         ActivatedBy = player;
         ModifyVariable(player.CurrentPowerups, Operation.Append, this);
@@ -164,14 +164,14 @@ class Powerup
 class SpeedBoost : Powerup
 {
     // SpeedBoost's Constructor.
-    public SpeedBoost(ref define position)
+    public constructor(in Any position)
     {
         Position = position;
         MakeEffect(Color.SkyBlue);
     }
 
     // Override TouchedBy.
-    public override void TouchedBy(define player)
+    public override void TouchedBy(Any player)
     {
         AddPowerupEvent(player);
         SetMoveSpeed(player, 125);
@@ -195,7 +195,7 @@ class SpeedBoost : Powerup
 class HealthBoost : Powerup
 {
     // HealthBoost's Constructor.
-    public HealthBoost(ref define position)
+    public constructor(in Any position)
     {
         Position = position;
         MakeEffect(Color.Red);
@@ -204,7 +204,7 @@ class HealthBoost : Powerup
     }
 
     // Override TouchedBy.
-    public override void TouchedBy(define player)
+    public override void TouchedBy(Any player)
     {
         AddPowerupEvent(player);
 
