@@ -1,78 +1,81 @@
-Methods and macros can be defined at the rule level or inside classes.
+# Methods, macros, and subroutines
 
-Both methods and macros can take parameters and return a value. Methods can have a block, macros cannot. Macros do not generate any workshop actions, so unlike methods they can be used in conditions.
+Methods, macros, and subroutines can be declared to create reusuable pieces of code. They can all be defined at the rule level or inside classes.
 
-## Methods
+They can all take parameters and return a value. Macros do not generate any workshop actions, so unlike methods they can be used in conditions.
+
+<details>
+<summary>Method declaration</summary>
 
 ```C#
-define name()
-{
+// Void methods return nothing
+void method_name() {
+}
+
+// A method that returns a type
+type_name method_name() {
     return expr;
 }
 
 // With parameters
-define name(define param, TypeName typeParam)
-{
+type_name method_name(type_name param, type_name typeParam) {
     return expr;
 }
 
 // With return type
-TypeName name()
+type_name method_name()
 {
     return expr;
 }
 
 // With accessor (class/struct only)
-public define name()
-{
+public type_name method_name() {
     return expr;
 }
 
 // Recursive
-recursive define name()
-{
+recursive type_name method_name() {
     return expr;
 }
-
-// Void
-void name()
-{
-}
 ```
 
-If there are multiple return statements in a method, the return result will internally be stored as a variable.
-
-If there is just one return statements in a method, the method will directly return the expression. If the returned expression has potentially high server load usage, depending on how the method is used it may be a good idea to store the expression in a variable before returning.
-
-```C#
-define returnedValue = // ...high server-load expression
-return definedValue;
-```
+</details>
 
 ## Macros
 
-Macros do not create any actions. This allows macros to be used in conditions and reevaluation. Macros cannot be recursive.
+Macros do not create any actions. This makes macros suitable to be used in conditions and reevaluation. Macros cannot be recursive.
+
+<details>
+<summary>Macro declaration</summary>
 
 ```C#
-define name(): expr;
+type_name macro_name(): expr;
 
 // With parameters
-define name(define param, TypeName typeParam): expr;
+type_name macro_name(type_name param): expr;
 
 // Variable
-define name: expr;
+type_name macro_name: expr;
 
-define Normal(define start, define end): RayCastHitNormal(start, end, null, null, true);
+// Shorter way of getting the normal of a raycast
+Vector Normal(Vector start, Vector end): RayCastHitNormal(start, end, null, null, true);
+
+// This method will work exactly like the above macro. Macros just enforce the no-action rule.
+Vector Normal(in Vector start, in Vector end) {
+    return RayCastHitNormal(start, end, null, null, true);
+}
 ```
+
+</details>
 
 ## Parameters
 
+### Constant types
+
 Parameters can have workshop enum types (`HudTextRev`, `Effect`, etc.). Parameters with these types cannot be set to, but they can be used in method, macros, or constructors that use them.
 
-By default, non-constant-type parameters have a variable assigned to them. Adding the `ref` attribute will make calling the parameter directly use the provided expression. The `ref` attribute cannot be used in subroutines.
-
 ```C#
-void MakeHelpText(Icon icon, ref define text)
+void MakeHelpText(Icon icon, in String text)
 {
     CreateHudText(
         VisibleTo: AllPlayers(),
@@ -83,27 +86,60 @@ void MakeHelpText(Icon icon, ref define text)
 }
 ```
 
+---
+
+Parameters can be tagged with some attributes that will change their behavior.
+
+### `in`
+
+When exporting to the workshop, methods will assign a workshop variable for each parameter. For basic methods this can be quite wasteful. You can use the `in` attribute to use the input value directly. When declaring a method, it's a good idea to tag parameters with `in` by default.
+
+The expression used with `in` parameters are used directly. This means that `in` parameters can be reevaluated.
+
+```cs
+// 'in example'
+Any create_effect(in Vector position) {
+    return CreateEffect(AllPlayers(), Position: position);
+}
+```
+
+Parameters in macros and subroutines cannot be tagged with `in`. Macro parameters are always `in`. Constant types are also `in` by default.
+
+(wiki todo: make page describing constant types)
+
+### `ref`
+
+Variables passed to the method can be modified using the `ref` constraint. Values passed to `ref` parameters must be variables. These parameters can be chased, appended to, or modified in any way and the changes will reflect the given variable.
+
+<details>
+<summary>ref example</summary>
+
+```cs
+void modify_value(ref Number variable, in Number destination = 100, in Number rate = 1) {
+    variable += 3;
+
+    ChaseVariableAtRate(variable, destination, rate, RateChaseReevaluation.DestinationAndRate);
+}
+
+globalvar Number global_variable;
+globalvar Number another_global_variable;
+
+rule: 'ref example' {
+    modify_value(global_variable);
+    modify_value(another_global_variable, destination: 50);
+}
+```
+
+</details>
+
+Like `in`, only methods can be tagged with `ref`. Macros cannot use them because they can't have actions and thus can't modify variables. Subroutines can't use them either.
+
 ## Recursion
 
 Methods with the `recursive` attribute can be called more than once in a stack.
 
-### Recursive subroutine
-
-[Subroutines](#subroutines) do not require the `recursive` attribute in order to call itself, but variable stacks will not be handled, potentially causing problems with parameters and variables defined in the subroutine. Add the `recursive` attribute to your subroutine in order to handle the variable stacks.
-
-### Inline recursive
-
-'inline-recursive' are recursive functions that are not stored in subroutines. The function continuation is handled directly in the action-set. This assigns an additional variable to store data used to continue execution at the correct spot in the action-set. If you are worried about [element count](Optimizing#element-count), consider making the function a subroutine.
-
-### Variable stack
-
-Recursive functions store the parameter values as a stack, so it isn't a good idea to have recursive function's parameters in the [extended collection](Variables#extended-collection). This additionally applies to variables defined inside the recursive function.
-
-### Recursive virtual
-
-[Virtual](Classes#Class-Inheritance), recursive functions assigns an additional variable in order to store the object stack data. This applies to both inline-recursive and subroutine-recursive.
-
-### Recursion Example
+<details>
+<summary>recursion example</summary>
 
 ```C#
 // This will output the following when a player presses interact:
@@ -152,6 +188,24 @@ recursive void CountUpThenDown(define num)
 }
 ```
 
+</details>
+
+### Recursive subroutine
+
+[Subroutines](#subroutines) do not require the `recursive` attribute in order to call itself, but variable stacks will not be handled, potentially causing problems with parameters and variables defined in the subroutine. Add the `recursive` attribute to your subroutine in order to handle the variable stacks.
+
+### Inline recursive
+
+'inline-recursive' are recursive functions that are not stored in subroutines. The function continuation is handled directly in the action-set. This assigns an additional variable to store data used to continue execution at the correct spot in the action-set. If you are worried about [element count](Optimizing#element-count), consider making the function a subroutine.
+
+### Variable stack
+
+Recursive functions store the parameter values as a stack, so it isn't a good idea to have recursive function's parameters in the [extended collection](Variables#extended-collection). This additionally applies to variables defined inside the recursive function.
+
+### Recursive virtual
+
+[Virtual](Classes#Class-Inheritance), recursive functions assigns an additional variable in order to store the object stack data. This applies to both inline-recursive and subroutine-recursive.
+
 ## Subroutines
 
 Typically, functions are inserted into the action-set of the rule that called it. Subroutines only have one instance, meaning no matter how many times the subroutine is called it will only be written into the output once.
@@ -167,10 +221,9 @@ Cons:
 
 - The `ref` attribute does not work with parameters.
 - Constant types such as `Effect`, `EffectRev`, `HudTextRev`, or [lambdas](Lambda) do not work with parameters.
-- Potential conflicts if the subroutine is called from multiple places at the same time.  
-This won't be an issue if you don't have any waits in your subroutine.
+- Race conditions if there are waits.
 
-To make a subroutine, simply add a string to the end of the function. The string will be the name of the subroutine's rule.
+To make a subroutine, add a string to the end of the function. The string will be the name of the subroutine's rule.
 
 ```js
 void Subroutine() "My subroutine!"
