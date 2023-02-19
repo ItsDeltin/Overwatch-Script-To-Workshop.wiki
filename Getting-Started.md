@@ -1,6 +1,6 @@
 # Getting started
 
-To program in OSTW, you need to [install vscode](https://code.visualstudio.com/) and the 'Overwatch Script To Workshop' extension. Download the latest OSTW release from the [releases](https://github.com/ItsDeltin/Overwatch-Script-To-Workshop/releases), then set the `ostw.deltintegerPath` setting to the `deltinteger.exe` file path.
+To program in OSTW, you need to [install vscode](https://code.visualstudio.com/) and the 'Overwatch Script To Workshop' extension.
 
 ## The VSCode extension
 
