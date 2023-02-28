@@ -4,8 +4,20 @@ Methods, macros, and subroutines can be declared to create reusuable pieces of c
 
 They can all take parameters and return a value. Macros do not generate any workshop actions, so unlike methods they can be used in conditions.
 
-<details>
-<summary>Method declaration</summary>
+## Table of contents
+
+- [Inline methods](#inline-methods)
+- [Macros](#macros)
+- [Parameters](#parameters)
+  - [Constant types](#constant-types)
+  - [The `in` attribute](#in)
+  - [The `ref` attribute](#ref)
+- [Recursion](#recursion)
+- [Subroutines](#subroutines)
+
+## Inline methods
+
+The term 'inline' refers to methods that are inserted into the rule's action list when called.
 
 ```C#
 // Void methods return nothing
@@ -39,7 +51,7 @@ recursive type_name method_name() {
 }
 ```
 
-</details>
+Any of the above definitions can be converted to subroutines by adding the name of the subroutine after the parameter list. More information can be found in the [subroutines](#subroutines) section.
 
 ## Macros
 
@@ -85,10 +97,6 @@ void MakeHelpText(Icon icon, in String text)
     );
 }
 ```
-
----
-
-Parameters can be tagged with some attributes that will change their behavior.
 
 ### `in`
 
@@ -208,19 +216,19 @@ Recursive functions store the parameter values as a stack, so it isn't a good id
 
 ## Subroutines
 
-Typically, functions are inserted into the action-set of the rule that called it. Subroutines only have one instance, meaning no matter how many times the subroutine is called it will only be written into the output once.
+Typical methods are inserted into the action list of the rule that called it. Subroutines only have one instance, meaning no matter how many times the subroutine is called it will only be written into the output once.
 
 Subroutines in OSTW supports parameters and returning values.
 
 Pros:
 
 - Only one instance of the function will exist, meaning less elements used in most cases.
-- Recursive subroutines do not need a continue-stack, resulting in one less variable used in the output.
+- Recursive subroutines require one less stack than recursive inline methods, resulting in one less variable used in the output.
 
 Cons:
 
-- The `ref` attribute does not work with parameters.
-- Constant types such as `Effect`, `EffectRev`, `HudTextRev`, or [lambdas](Lambda) do not work with parameters.
+- The `ref` and `in` attributes do not work with parameters.
+- Constant types such as `Effect`, `EffectRev`, `HudTextRev`, or constant lambdas do not work with parameters.
 - Race conditions if there are waits.
 
 To make a subroutine, add a string to the end of the function. The string will be the name of the subroutine's rule.
