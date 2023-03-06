@@ -11,18 +11,18 @@ OSTW has 3 types of comments: line comments, block comments, and doc/action comm
 
 ## Action comments
 
-Statements which generate actions can be preceeded by a `#` comment to generate a workshop comment.
+Statements which generate actions can be preceded by a `#` comment to generate a workshop comment.
 
 Example:
 
-```py
 💠 OSTW code
+```py
 # Notify players that the game has begun.
 # Also display the number of goals remaining.
 SmallMessage(AllPlayers(), $'The game has begun! Goal remaining: {goals_remaining}');
 ```
+🔧 Workshop code
 ```cs
-🔧 workshop code
 actions {
     "Notify players that the game has begun.
 Also display the number of goals remaining."
@@ -32,11 +32,11 @@ Also display the number of goals remaining."
 
 ## Doc comments
 
-Definitions can be documented by preceeding them with `#` comments. Definition documentation will be shown in the IDE when hovering over definitions or when using the autocomplete. Markdown syntax is supported.
+Definitions can be documented by preceding them with `#` comments. Definition documentation will be shown in the IDE when hovering over definitions or when using the autocomplete. Markdown syntax is supported.
 
 Code blocks inside doc comments will have their syntax highlighted in the text document. Code blocks without a language specified will be ostw by default. The `overpy` (overpy) and `workshop` syntaxes are also supported, and can be marked by adding the name of the language after the ```.
 
-Parameters in functions can be documented by writing ``# `parameter_name`: text``. The documentation will be displayed in the signature info window.
+Parameters in functions can be documented by writing ``# - `parameter_name`: text``. The documentation will be displayed in the signature info window.
 
 Notice: as of writing, only functions, classes, structs, and parameters can be documented.
 
