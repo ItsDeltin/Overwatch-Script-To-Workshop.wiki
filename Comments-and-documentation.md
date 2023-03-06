@@ -1,4 +1,4 @@
-OSTW has 3 types of comments: line comments, block comments, and doc comments.
+OSTW has 3 types of comments: line comments, block comments, and doc/action comments.
 
 - Line comments: `// text`
 - Block comments: `/* text */`
