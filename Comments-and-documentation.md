@@ -22,7 +22,7 @@ Example:
 SmallMessage(AllPlayers(), $'The game has begun! Goal remaining: {goals_remaining}');
 ```
 🔧 Workshop code
-```cs
+```ts
 actions {
     "Notify players that the game has begun.
 Also display the number of goals remaining."
