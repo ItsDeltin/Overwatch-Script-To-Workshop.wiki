@@ -38,7 +38,7 @@ Code blocks inside doc comments will have their syntax highlighted in the text d
 
 Parameters in functions can be documented by writing ``# - `parameter_name`: text``. The documentation will be displayed in the signature info window.
 
-Notice: as of writing, only functions, classes, structs, and parameters can be documented.
+> Notice: as of writing enums & enum values can't be documented, but everything else can.
 
 <details>
 <summary>Example</summary>
