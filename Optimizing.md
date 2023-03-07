@@ -25,4 +25,4 @@ The easiest way to optimize is to enable the `ostw.optimizeOutput` setting in vs
 
 ---
 
-Every time a function is called, its actions are inserted into the action-set. If a function is called multiple times, you should consider changing it to a [subroutine](Methods-and-macros.md#subroutines).
+Every time a function is called, its actions are inserted into the action-set. If a function is called multiple times, you should consider changing it to a [subroutine](Methods,-Macros-and-Subroutines.md#subroutines).
