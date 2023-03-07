@@ -24,7 +24,7 @@ There are 11 different event types:
 | `OnPlayerJoin`   | Yes            | No              | No           |
 | `OnPlayerLeave`  | Yes            | No              | No           |
 
-In the workshop, there is a 12th event type called subroutines. See [subroutines](Methods-and-macros#Subroutines) for more information.
+In the workshop, there is a 12th event type called subroutines. See [subroutines](Methods,-Macros-and-Subroutines#subroutines) for more information.
 
 ---
 
