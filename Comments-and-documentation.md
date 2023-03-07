@@ -34,7 +34,7 @@ Also display the number of goals remaining."
 
 Definitions can be documented by preceding them with `#` comments. Definition documentation will be shown in the IDE when hovering over definitions or when using the autocomplete. Markdown syntax is supported.
 
-Code blocks inside doc comments will have their syntax highlighted in the text document. Code blocks without a language specified will be ostw by default. The `overpy` (overpy) and `workshop` syntaxes are also supported, and can be marked by adding the name of the language after the ```.
+Code blocks inside doc comments will have their syntax highlighted in the text document. Code blocks without a language specified will be ostw by default. The [`overpy`](https://github.com/Zezombye/overpy) and `workshop` syntaxes are also supported, and can be marked by adding the name of the language after the ```.
 
 Parameters in functions can be documented by writing ``# - `parameter_name`: text``. The documentation will be displayed in the signature info window.
 
