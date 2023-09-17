@@ -32,7 +32,7 @@ struct Dictionary<K, V> {
 
 To initiate a struct, declare each field with its paired value inside curly brackets.
 
-```cpp
+```py
 Dictionary<Button, String> bindings = {
     Keys: [Button.Interact, Button.Ultimate],
     Values: ["Press Interact to place an orb.", "Press Ultimate to detonate orbs."]
@@ -41,7 +41,7 @@ Dictionary<Button, String> bindings = {
 
 The types of the fields can optionally be explicitly declared.
 
-```cpp
+```py
 Dictionary<Button, String> bindings = {
     Button[] Keys: [Button.Interact, Button.Ultimate],
     String[] Values: ["Press Interact to place an orb.", "Press Ultimate to detonate orbs."]
@@ -162,7 +162,7 @@ Global.entities[1] = Global._arrayConstructor;
 
 A common requirement with struct arrays is to create a second array from one of the struct's properties. Parallel struct arrays can do this for free because of how they are formatted compared to unparalleled struct arrays.
 
-```cpp
+```py
 struct Entity {
     public String Name;
     public Number Identifier;
@@ -187,7 +187,7 @@ Global.identifiers = Mapped Array(Global.entities, Current Array Element[1]);
 
 When we want to search for a struct in an array given a property, parallel arrays are much better for the task. [Selecting a property](#Selecting-a-property) explained how selecting a property in a struct array is free, so we can plug the array straight into an `IndexOf`.
 
-```cpp
+```py
 # Find this identifier in the entities array.
 Number targetId: 5;
 # Get the index of the entity with an identifier of 5.
@@ -207,7 +207,7 @@ Global.targetIndex = Index Of Array Value(Mapped Array(Global.entities, Current 
 
 Paralleled arrays are excellent at finding struct values from a specific property. However, unparalleled arrays are better at comparing the value of an entire struct.
 
-```cs
+```py
 # Find the index of an entity with the name Ana and an identifier of 5.
 Number index = entities.IndexOf({ Name: 'Ana', Identifier: 5 });
 ```
@@ -224,7 +224,7 @@ Global.index = Index Of Array Value(Global.entities, Array(Custom String("Ana"),
 
 If we use a `Map` to update fields in a parallel array, the unmodified fields will be ignored. 
 
-```cpp
+```py
 struct Entity {
     public Number UniqueId;
     public Any Effect;
@@ -283,7 +283,7 @@ An alternative to classes is using a global struct array. This will avoid the ex
 One issue is how to keep references to structs inside the array. Saving an index to the value can be volatile. Items can be removed or inserted into the array which will shift what the index should be pointing to. An alternative way is to give each value a unique number identifier, then using `IndexOf` as described in [Searching a struct array for a property](#Searching-a-struct-array-for-a-property) to retrieve the object. This is a good way to implement something similar to class references without the overhead of object management.
 
 Example implementation:
-```cpp
+```py
 struct WorldObject {
     public Vector Position;
     public Number Health;
@@ -333,7 +333,7 @@ rule: 'Generate object entities' {
 
 We aren't restricted to using only parallel or single values in a data set. By combining them we can use the benefits of both struct types. From the `WorldObject` example earlier, using a `FilteredArray` to find objects of a specific color would be expensive with the current setup. Here is how that can be changed so we can keep identifier lookups while also allowing cheaper filtered arrays:
 
-```cpp
+```py
 struct WorldObject {
     public Number Id;
     public ObjectInfo Inner; 
@@ -369,7 +369,7 @@ Filtered Array(Global.Objects_Inner, Current Array Element[4] == Color(Red));
 
 It can be helpful to make a struct be parallel or single depending on the situation. Parallel structs are made unparalleled when nested in a `single struct`. Rather than making duplicate structs with and without the `single` attribute, you can use a helper struct like the one below to wrap your parallel values.
 
-```cpp
+```py
 # Wraps paralleled items so they can be used as a single value.
 single struct Single<T> {
     public T Value;
