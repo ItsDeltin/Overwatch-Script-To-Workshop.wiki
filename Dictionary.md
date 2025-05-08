@@ -10,26 +10,26 @@ struct Dictionary<K, V>
     }
     
     // Sets a value in the dictionary.
-    public static void Set(ref Dictionary<K, V> dictionary, in K key, in V value)
+    public ref void Set(in K key, in V value)
     {
-        dictionary.Values[dictionary.Keys.IndexOf(key)] = value;
+        Values[Keys.IndexOf(key)] = value;
     }
     
     // Adds a value to the dictionary.
-    public static void Add(ref Dictionary<K, V> dictionary, in K key, in V value)
+    public ref void Add(in K key, in V value)
     {
-        dictionary.Keys += key;
-        dictionary.Values += value;
+        Keys += key;
+        Values += value;
     }
 
     // Sets a value in the dictionary. Will add the key if it doesn't exist.
-    public static void SetOrAdd(ref Dictionary<K, V> dictionary, in K key, in V value)
+    public ref void SetOrAdd(in K key, in V value)
     {
-        Number index = dictionary.Keys.IndexOf(key);
+        Number index = Keys.IndexOf(key);
         if (index == -1) // Key not found; add it.
-            Add(dictionary, key, value);
+            Add(key, value);
         else
-            dictionary.Values[index] = value;
+            Values[index] = value;
     }
 }
 ```
@@ -40,5 +40,5 @@ Usage example:
 Dictionary<String, Hero> stringHeroPairs = { Keys: ["Ana", "Ashe", "Bastion"], Values: [Hero.Ana, Hero.Ashe, Hero.Bastion] };
 
 // Adds a value
-Dictionary<String, Hero>.Add(stringHeroPairs, "Baptiste", Hero.Baptiste);
+stringHeroPairs.Add("Baptiste", Hero.Baptiste);
 ```
