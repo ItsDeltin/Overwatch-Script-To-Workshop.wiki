@@ -48,6 +48,20 @@ Dictionary<Button, String> bindings = {
 };
 ```
 
+# Setting struct variables within a struct method
+
+Tagging a struct function with `ref` allows the method to modify inner struct values. 
+
+```py
+struct Powerup {
+    private Number LastCollectedTimestamp;
+
+    public ref void SetCollectionTimestamp(in Number timestamp) {
+        LastCollectedTimestampe = timestamp;
+    }
+}
+```
+
 # Struct update syntax
 
 The `..` syntax will fill the unspecified fields with the values from another struct value.
