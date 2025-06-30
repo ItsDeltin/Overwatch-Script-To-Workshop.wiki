@@ -1,3 +1,4 @@
+- [Setting struct variables within struct methods](#setting-struct-variables-within-a-struct-method)
 - [Struct update syntax](#Struct-update-syntax)
 - [`single` structs](#single-structs)
 - [How structs compile to the workshop](#How-structs-compile-to-the-workshop)
