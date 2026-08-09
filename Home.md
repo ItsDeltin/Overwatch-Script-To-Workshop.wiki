@@ -26,7 +26,6 @@ Overwatch Script To Workshop (OSTW) is a high-level programming language for the
 - [Dictionaries](Dictionary)
 - [Decompiling](Decompiling)
 - [Ternary Conditionals](Miscellaneous#Ternary-Conditionals)
-- [Enums](Enums)
 - [Switch](Miscellaneous#switch)
 - [Importing Files](Miscellaneous#importing-files)
 - [Lobby Settings](Lobby-Settings)
